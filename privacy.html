@@ -2,184 +2,319 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Bruno Zayed</title>
+  <meta name="description" content="Privacy Policy for Bruno Zayed apps. Your data is yours — it stays on your device." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=Space+Mono&display=swap" rel="stylesheet">
 
   <style>
-    :root {
-      --primary: #007aff;
-      --bg: #f5f5f7;
-      --glass: rgba(255,255,255,0.7);
-      --text: #1d1d1f;
-      --text-secondary: #6e6e73;
-      --border: rgba(0,0,0,0.08);
-      --shadow: 0 20px 40px rgba(0,0,0,0.08);
-      --radius: 20px;
-    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --bg:       #080b0f;
+      --surface:  rgba(255,255,255,0.04);
+      --border:   rgba(255,255,255,0.08);
+      --text:     #e8edf2;
+      --muted:    #5c6472;
+      --green:    #00ff7f;
+      --green2:   #00c962;
+      --blue:     #0a84ff;
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-mono:    'Space Mono', monospace;
+      --ease: cubic-bezier(0.23, 1, 0.32, 1);
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: var(--font-body);
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.8;
+    }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* NOISE */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: .35;
     }
 
     /* NAV */
     nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(20px);
-      background: rgba(245,245,247,0.8);
+      position: sticky; top: 0; z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 64px;
+      background: rgba(8,11,15,0.8);
+      backdrop-filter: blur(24px);
       border-bottom: 1px solid var(--border);
     }
-
-    .nav-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 1rem;
+    .nav-logo {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-    }
-
-    .logo {
+      gap: 10px;
+      font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1rem;
       color: var(--text);
       text-decoration: none;
     }
-
-    .back-link {
-      color: var(--primary);
+    .nav-logo img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav-back {
+      font-family: var(--font-mono);
+      font-size: .75rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      transition: color .2s;
       text-decoration: none;
-      font-weight: 500;
     }
+    .nav-back:hover { color: var(--green); text-decoration: none; }
 
-    /* PAGE */
+    /* CONTENT */
     .container {
-      max-width: 900px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 3rem 1.25rem;
+      padding: 5rem clamp(1.5rem, 5vw, 4rem) 6rem;
     }
 
-    .page-card {
-      background: var(--glass);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 2rem;
+    /* HEADER */
+    .doc-header {
+      margin-bottom: 3.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-label {
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      color: var(--green);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .doc-header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.0;
+      margin-bottom: 1rem;
+    }
+    .doc-meta {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      color: var(--muted);
     }
 
-    h1 {
-      font-size: clamp(2rem, 6vw, 3rem);
-      margin-bottom: .5rem;
-    }
-
-    .meta {
-      color: var(--text-secondary);
-      margin-bottom: 2.5rem;
+    /* HIGHLIGHT BOX */
+    .highlight {
+      background: rgba(0,255,127,0.05);
+      border: 1px solid rgba(0,255,127,0.15);
+      border-left: 3px solid var(--green);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin: 2rem 0;
       font-size: .95rem;
     }
+    .highlight strong { color: var(--green); }
 
-    h3 {
-      font-size: 1.2rem;
-      margin: 2rem 0 1rem;
+    /* PROSE */
+    .prose {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+    .prose-section h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: .75rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    .prose-section h3::before {
+      content: '';
+      display: block;
+      width: 4px; height: 16px;
+      background: var(--green);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .prose-section p {
+      font-size: .95rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .prose-section p + p { margin-top: .75rem; }
+    .prose-section ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      margin-top: .75rem;
+    }
+    .prose-section li {
+      font-size: .9rem;
+      color: var(--muted);
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .prose-section li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: bold;
     }
 
-    .highlight-box {
-      background: rgba(0,122,255,0.08);
-      border: 1px solid rgba(0,122,255,0.15);
-      padding: 1.5rem;
-      border-radius: 16px;
-      margin: 2.5rem 0;
-    }
-
-    .contact-section {
-      background: rgba(255,255,255,0.6);
+    /* CONTACT BOX */
+    .contact-box {
+      background: var(--surface);
       border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
+      border-radius: 16px;
       padding: 2rem;
-      border-radius: 18px;
       margin-top: 3rem;
     }
-
-    a {
-      color: var(--primary);
-      text-decoration: none;
+    .contact-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text);
     }
-
-    a:hover {
-      text-decoration: underline;
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
     }
+    .contact-row {
+      font-size: .875rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .contact-row span { color: var(--green); font-size: 1rem; }
 
+    /* FOOTER */
     footer {
-      text-align: center;
-      padding: 3rem 1rem;
-      color: var(--text-secondary);
-      font-size: .9rem;
+      border-top: 1px solid var(--border);
+      padding: 1.5rem clamp(1.5rem, 5vw, 4rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
     }
-
-    @media (min-width: 768px) {
-      .container {
-        padding: 4rem 2rem;
-      }
-
-      .page-card {
-        padding: 3rem;
-      }
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      color: var(--muted);
     }
   </style>
 </head>
-
 <body>
 
-<nav>
-  <div class="nav-container">
-    <a href="index.html" class="logo">Bruno Zayed</a>
-    <a href="index.html" class="back-link">← Back</a>
-  </div>
-</nav>
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <img src="bz-icon.png" alt="BZ" />
+      Bruno Zayed
+    </a>
+    <a href="index.html" class="nav-back">← Back to portfolio</a>
+  </nav>
 
-<div class="container">
-  <div class="page-card">
+  <div class="container">
 
-    <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: January 24, 2025</p>
-
-    <div class="highlight-box">
-      <p><strong>In short:</strong> Your data is yours. I don't collect it, I don't sell it, and I don't share anything.</p>
+    <div class="doc-header">
+      <p class="doc-label">// Legal</p>
+      <h1>Privacy<br>Policy</h1>
+      <p class="doc-meta">Last updated: January 24, 2025</p>
     </div>
 
-    <p>My apps are built with privacy as a core principle. I believe that your personal information should stay on your device, where it belongs.</p>
+    <div class="highlight">
+      <strong>TL;DR:</strong> Your data is yours. I don't collect it, I don't sell it, and I don't share it with anyone. Full stop.
+    </div>
 
-    <div class="contact-section">
+    <div class="prose">
+
+      <div class="prose-section">
+        <h3>Our Commitment</h3>
+        <p>My apps are built with privacy as a core principle — not as a feature added later, but as a foundation. I believe your personal information belongs on your device, under your control.</p>
+        <p>Every design decision starts with the question: <em>"Do we actually need this data?"</em> The answer is almost always no.</p>
+      </div>
+
+      <div class="prose-section">
+        <h3>What We Collect</h3>
+        <p>Nothing. Zero. My apps do not collect, transmit or store any personal data on external servers. All data you create in my apps stays on your device.</p>
+        <ul>
+          <li>No analytics or tracking SDKs</li>
+          <li>No crash reporting that sends personal data</li>
+          <li>No advertising identifiers</li>
+          <li>No behavioral tracking of any kind</li>
+        </ul>
+      </div>
+
+      <div class="prose-section">
+        <h3>Third-Party Services</h3>
+        <p>My apps do not integrate with third-party advertising, analytics or data brokerage services. Any external APIs used (such as optional cloud sync, if present) are clearly disclosed in the respective app's description.</p>
+      </div>
+
+      <div class="prose-section">
+        <h3>App Store & Apple</h3>
+        <p>Apps distributed via the Apple App Store are subject to Apple's own privacy practices. Apple may collect certain data as part of the App Store experience, which is governed by <a href="https://www.apple.com/legal/privacy/" target="_blank">Apple's Privacy Policy</a>.</p>
+      </div>
+
+      <div class="prose-section">
+        <h3>Children's Privacy</h3>
+        <p>My apps do not knowingly collect any information from children under 13 years of age. Since we collect no data at all, this is inherently covered by our zero-collection policy.</p>
+      </div>
+
+      <div class="prose-section">
+        <h3>Changes to This Policy</h3>
+        <p>If this policy ever changes, the updated version will be posted here with a new date. Any significant changes will be communicated clearly.</p>
+      </div>
+
+    </div>
+
+    <div class="contact-box">
       <h3>Privacy Questions?</h3>
-      <p>
-        📧 <a href="mailto:brunozay@gmail.com">brunozay@gmail.com</a><br>
-        🔗 <a href="https://www.linkedin.com/in/bruno-zayed-7b85a285/">LinkedIn</a><br>
-        💻 <a href="https://github.com/zaysauro">GitHub</a>
-      </p>
-    </div>
-
-    <div class="highlight-box">
-      <p><strong>Commitment:</strong> Privacy is not an extra feature. It is the default.</p>
+      <div class="contact-links">
+        <div class="contact-row">
+          <span>✉</span>
+          <a href="mailto:brunozay@gmail.com">brunozay@gmail.com</a>
+        </div>
+        <div class="contact-row">
+          <span>◈</span>
+          <a href="https://www.linkedin.com/in/bruno-zayed-7b85a285/" target="_blank">LinkedIn</a>
+        </div>
+        <div class="contact-row">
+          <span>⌥</span>
+          <a href="https://github.com/zaysaura" target="_blank">GitHub</a>
+        </div>
+      </div>
     </div>
 
   </div>
-</div>
 
-<footer>
-  © 2025 Bruno Zayed • iOS Developer<br>
-  <a href="index.html">← Back to website</a>
-</footer>
+  <footer>
+    <p class="footer-copy">© 2026 Bruno Zayed · iOS Developer</p>
+    <a href="index.html" style="font-family: var(--font-mono); font-size:.7rem; color:var(--green)">← Back to website</a>
+  </footer>
 
 </body>
 </html>
