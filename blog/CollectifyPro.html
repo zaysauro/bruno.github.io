@@ -1,413 +1,454 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Collectify Pro — For Every Collector · Bruno Zayed</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collectify Pro — For Every Collector · Bruno Zayed</title>
+  <meta name="description" content="What I learned building Collectify Pro — a universal, private collection tracker for iOS." />
 
-<style>
-/* ---------- RESET ---------- */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono&display=swap" rel="stylesheet">
 
-/* ---------- TOKENS ---------- */
-:root {
-  --bg: #f5f5f7;
-  --surface: rgba(255,255,255,0.75);
-  --border: rgba(0,0,0,0.08);
-  --text: #1d1d1f;
-  --text-secondary: #6e6e73;
-  --accent: #6b6bff;
-}
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* ---------- BASE (MOBILE FIRST) ---------- */
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.65;
-}
+    :root {
+      --bg:       #080b0f;
+      --surface:  rgba(255,255,255,0.04);
+      --border:   rgba(255,255,255,0.08);
+      --text:     #e8edf2;
+      --muted:    #5c6472;
+      --green:    #00ff7f;
+      --green2:   #00c962;
+      --blue:     #0a84ff;
+      --accent:   #6b6bff;
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-mono:    'Space Mono', monospace;
+      --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    }
 
-p {
-  font-size: 1rem;
-  margin-bottom: 1.1rem;
-}
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-ul {
-  margin: 0.8rem 0 1.2rem 1.25rem;
-}
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 999; opacity: .35;
+    }
 
-li {
-  margin-bottom: 0.5rem;
-  font-size: 1rem;
-}
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 64px;
+      background: rgba(8,11,15,0.85);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-display); font-weight: 700; font-size: 1rem;
+      color: var(--text); text-decoration: none;
+    }
+    .nav-logo img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav-back {
+      font-family: var(--font-mono); font-size: .75rem;
+      color: var(--muted); display: flex; align-items: center; gap: .4rem;
+      transition: color .2s; text-decoration: none;
+    }
+    .nav-back:hover { color: var(--green); text-decoration: none; }
 
-h1, h2, h3, h4 {
-  line-height: 1.25;
-}
+    /* HERO */
+    .post-hero {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 4.5rem clamp(1.5rem, 5vw, 2rem) 3rem;
+    }
+    .post-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: .68rem;
+      color: var(--accent);
+      background: rgba(107,107,255,0.1);
+      border: 1px solid rgba(107,107,255,0.25);
+      padding: .25rem .75rem;
+      border-radius: 4px;
+      margin-bottom: 1.25rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .post-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .post-hero .lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 1.5rem;
+    }
+    .post-meta {
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      color: var(--muted);
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .post-meta span { display: flex; align-items: center; gap: .35rem; }
 
-/* ---------- NAV ---------- */
-nav {
-  position: sticky;
-  top: 0;
-  background: rgba(255,255,255,0.65);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border);
-  z-index: 100;
-}
+    /* DIVIDER */
+    .divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 0;
+    }
 
-.nav-container {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 1rem 1.25rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+    /* CONTENT */
+    .post-content {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 3rem clamp(1.5rem, 5vw, 2rem) 5rem;
+    }
 
-.logo {
-  font-weight: 600;
-  text-decoration: none;
-  color: var(--text);
-}
+    /* PROSE */
+    .post-content p {
+      font-size: .975rem;
+      color: #b0bac5;
+      margin-bottom: 1.25rem;
+      line-height: 1.85;
+    }
+    .post-content h2 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--text);
+      margin: 3rem 0 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .post-content h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 2rem 0 .75rem;
+    }
+    .post-content ul {
+      padding-left: 0;
+      list-style: none;
+      margin: .5rem 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+    .post-content li {
+      font-size: .95rem;
+      color: #b0bac5;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+    .post-content li::before {
+      content: '›';
+      position: absolute; left: 0;
+      color: var(--green); font-weight: bold;
+    }
+    strong { color: var(--text); }
 
-.back-link {
-  text-decoration: none;
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-}
+    /* QUOTE */
+    .quote {
+      border-left: 3px solid var(--accent);
+      background: rgba(107,107,255,0.05);
+      border-radius: 0 12px 12px 0;
+      padding: 1.25rem 1.5rem;
+      margin: 1.75rem 0;
+      font-style: italic;
+      color: var(--muted);
+      font-size: .975rem;
+    }
 
-/* ---------- HERO ---------- */
-.hero {
-  padding: 3.5rem 1.25rem 2.5rem;
-  text-align: center;
-}
+    /* INTRO BOX */
+    .intro-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 2.5rem;
+      font-size: .975rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
 
-.hero h1 {
-  font-size: clamp(1.9rem, 6vw, 2.6rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
+    /* GRID CARDS */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .feature-card:hover {
+      border-color: rgba(107,107,255,0.3);
+      transform: translateY(-3px);
+    }
+    .feature-card h4 {
+      font-family: var(--font-display);
+      font-size: .95rem;
+      font-weight: 600;
+      margin-bottom: .4rem;
+      color: var(--text);
+    }
+    .feature-card p {
+      font-size: .85rem !important;
+      margin: 0 !important;
+    }
 
-.hero-meta {
-  margin-top: 1rem;
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-}
+    /* STATS */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .stat-box strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: .2rem;
+    }
+    .stat-box span {
+      font-size: .78rem;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
 
-/* ---------- LAYOUT ---------- */
-.container {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 2rem 1.25rem;
-}
+    /* TECH TAGS */
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: .68rem;
+      padding: .3rem .75rem;
+      border-radius: 5px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
 
-/* ---------- INTRO ---------- */
-.intro {
-  background: var(--surface);
-  backdrop-filter: blur(20px);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 1.5rem;
-  margin-bottom: 2.5rem;
-  font-size: 1rem;
-  color: var(--text-secondary);
-}
+    /* CTA */
+    .post-cta {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: center;
+      margin-top: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .post-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at top, rgba(107,107,255,0.06), transparent 70%);
+      pointer-events: none;
+    }
+    .post-cta h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: .5rem;
+    }
+    .post-cta p { margin-bottom: 1.5rem; }
+    .cta-btns { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      font-family: var(--font-mono); font-size: .78rem;
+      background: var(--green); color: #000;
+      padding: .75rem 1.75rem; border-radius: 8px;
+      font-weight: 700; transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,255,127,0.25);
+      text-decoration: none;
+    }
+    .btn-ghost {
+      font-family: var(--font-mono); font-size: .78rem;
+      background: transparent; color: var(--muted);
+      padding: .75rem 1.75rem; border-radius: 8px;
+      border: 1px solid var(--border);
+      transition: border-color .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--green); color: var(--green); text-decoration: none; }
 
-/* ---------- HEADINGS ---------- */
-h2 {
-  margin: 2.5rem 0 1.1rem;
-  font-size: 1.6rem;
-  letter-spacing: -0.01em;
-}
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem clamp(1.5rem, 5vw, 4rem);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy { font-family: var(--font-mono); font-size: .7rem; color: var(--muted); }
 
-h3 {
-  margin: 2rem 0 0.8rem;
-  font-size: 1.25rem;
-}
-
-/* ---------- UTIL ---------- */
-.highlight {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-/* ---------- GRID ---------- */
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-  margin: 1.8rem 0;
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 1.25rem;
-}
-
-.card h4 {
-  margin-bottom: 0.4rem;
-}
-
-.card p {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-}
-
-/* ---------- QUOTE ---------- */
-.quote {
-  background: var(--surface);
-  border-left: 4px solid var(--accent);
-  border-radius: 14px;
-  padding: 1.25rem;
-  margin: 1.8rem 0;
-  font-style: italic;
-}
-
-/* ---------- STATS ---------- */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-  margin: 2.5rem 0;
-}
-
-.stat {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 1.25rem;
-  text-align: center;
-}
-
-.stat strong {
-  font-size: 1.5rem;
-}
-
-/* ---------- TECH TAGS ---------- */
-.tech {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 1.25rem 0;
-}
-
-.tag {
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  font-size: 0.75rem;
-}
-
-/* ---------- CTA ---------- */
-.cta {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 2rem 1.25rem;
-  text-align: center;
-  margin-top: 3rem;
-}
-
-.cta h3 {
-  margin-bottom: 0.75rem;
-}
-
-.cta a {
-  display: inline-block;
-  margin: 0.4rem;
-  padding: 0.8rem 1.6rem;
-  border-radius: 999px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-.primary {
-  background: var(--accent);
-  color: white;
-}
-
-.secondary {
-  border: 1px solid var(--border);
-  color: var(--text);
-}
-
-/* ---------- FOOTER ---------- */
-footer {
-  margin-top: 4rem;
-  padding: 2rem 1.25rem;
-  text-align: center;
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-}
-
-/* ---------- DESKTOP ENHANCEMENTS ---------- */
-@media (min-width: 768px) {
-
-  body {
-    line-height: 1.75;
-  }
-
-  p, li {
-    font-size: 1.05rem;
-  }
-
-  .hero {
-    padding: 6rem 2rem 4rem;
-  }
-
-  .hero-meta {
-    font-size: 0.95rem;
-  }
-
-  .container {
-    padding: 2.5rem 2rem;
-  }
-
-  .intro {
-    padding: 2rem;
-    font-size: 1.05rem;
-  }
-
-  .grid {
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .stats {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  .card {
-    transition: 0.25s ease;
-  }
-
-  .card:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
-  }
-}
-</style>
+    @media (max-width: 600px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
 </head>
-
 <body>
 
-<nav>
-  <div class="nav-container">
-    <a class="logo" href="../index.html">Bruno Zayed</a>
-    <a class="back-link" href="../index.html#blog">Back to blog</a>
-  </div>
-</nav>
+  <nav>
+    <a href="../index.html" class="nav-logo">
+      <img src="../bz-icon.png" alt="BZ" />
+      Bruno Zayed
+    </a>
+    <a href="../index.html#blog" class="nav-back">← Back to blog</a>
+  </nav>
 
-<section class="hero">
-  <h1>Collectify Pro: For Every Collector</h1>
-  <div class="hero-meta">January 2025 · 14 min read · SwiftUI & Barcode APIs</div>
-</section>
-
-<main class="container">
-
-  <div class="intro">
-    I’m a video game collector. After years of buying games, I had no clear idea what my collection was actually worth — or which items were the real gems.  
-    So I built Collectify Pro. Not just for me, but for every collector.
-  </div>
-
-  <h2>The Origin</h2>
-  <p>At some point, I looked at my shelves and asked myself:</p>
-
-  <div class="quote">
-    “How much did I actually spend on all this — and what is it worth today?”
-  </div>
-
-  <p>I tried spreadsheets. I tried existing apps. None of them stuck.</p>
-
-  <h2>The Core Idea</h2>
-  <p class="highlight">
-    A universal, private, and free app to catalog anything you collect.
-  </p>
-
-  <ul>
-    <li>Works for any type of collection</li>
-    <li>No subscriptions</li>
-    <li>No accounts</li>
-    <li>All data stored locally</li>
-    <li>Barcode scanning to save time</li>
-  </ul>
-
-  <h2>Key Features</h2>
-
-  <div class="grid">
-    <div class="card">
-      <h4>Barcode Scanning</h4>
-      <p>Instantly fetch product data from large barcode databases.</p>
-    </div>
-    <div class="card">
-      <h4>Manual Entry</h4>
-      <p>Full control over photos, notes, condition, and metadata.</p>
-    </div>
-    <div class="card">
-      <h4>Value Tracking</h4>
-      <p>Track purchase price versus current market value.</p>
-    </div>
-    <div class="card">
-      <h4>Rarity Detection</h4>
-      <p>Automatically highlights your most valuable items.</p>
-    </div>
-    <div class="card">
-      <h4>Export</h4>
-      <p>CSV, PDF, and Excel exports for insurance and backups.</p>
-    </div>
-    <div class="card">
-      <h4>Privacy First</h4>
-      <p>No cloud sync, no accounts, no data collection.</p>
+  <div class="post-hero">
+    <div class="post-tag">iOS</div>
+    <h1>Collectify Pro:<br>For Every Collector</h1>
+    <p class="lead">I couldn't find an app that tracked my video game collection properly. So I built one — and made it work for any collector.</p>
+    <div class="post-meta">
+      <span>📅 January 2025</span>
+      <span>⏱ 14 min read</span>
+      <span>🛠 SwiftUI & Vision</span>
     </div>
   </div>
 
-  <h2>Tech Stack</h2>
-  <div class="tech">
-    <span class="tag">Swift</span>
-    <span class="tag">SwiftUI</span>
-    <span class="tag">Core Data</span>
-    <span class="tag">Vision</span>
-    <span class="tag">Barcode APIs</span>
-    <span class="tag">PDFKit</span>
-    <span class="tag">iOS 18+</span>
+  <div class="divider"></div>
+
+  <div class="post-content">
+
+    <div class="intro-box">
+      I'm a video game collector. After years of buying games, I had no clear idea what my collection was actually worth — or which items were the real gems. So I built Collectify Pro. Not just for me, but for every collector.
+    </div>
+
+    <h2>The Origin</h2>
+    <p>At some point, I looked at my shelves and asked myself a simple question:</p>
+
+    <div class="quote">
+      "How much did I actually spend on all this — and what is it worth today?"
+    </div>
+
+    <p>I tried spreadsheets. I tried existing apps. None of them stuck. Spreadsheets were too manual; apps either focused on one niche (trading cards, vinyl, books) or required a monthly subscription to unlock basic features.</p>
+    <p>I wanted something universal, private, and free. So I built it.</p>
+
+    <h2>The Core Idea</h2>
+    <p>A <strong>universal, private, and free app</strong> to catalog anything you collect. The whole thing runs locally — no accounts, no cloud, no tracking. Your collection is yours.</p>
+
+    <ul>
+      <li>Works for any type of collection — games, cards, vinyl, books, sneakers</li>
+      <li>No subscriptions, no accounts required</li>
+      <li>All data stored on-device only</li>
+      <li>Barcode scanning to save time on data entry</li>
+      <li>Export for insurance or backups</li>
+    </ul>
+
+    <h2>Key Features</h2>
+
+    <div class="card-grid">
+      <div class="feature-card">
+        <h4>📷 Barcode Scanning</h4>
+        <p>Instantly fetch product data from large barcode databases using Vision framework.</p>
+      </div>
+      <div class="feature-card">
+        <h4>✏️ Manual Entry</h4>
+        <p>Full control over photos, notes, condition, and custom metadata fields.</p>
+      </div>
+      <div class="feature-card">
+        <h4>📈 Value Tracking</h4>
+        <p>Track purchase price versus current market value over time.</p>
+      </div>
+      <div class="feature-card">
+        <h4>💎 Rarity Detection</h4>
+        <p>Automatically highlights your most valuable and rare items.</p>
+      </div>
+      <div class="feature-card">
+        <h4>📤 Export</h4>
+        <p>CSV, PDF, and Excel exports for insurance documentation and backups.</p>
+      </div>
+      <div class="feature-card">
+        <h4>🔒 Privacy First</h4>
+        <p>No cloud sync, no accounts, no data collection. Full stop.</p>
+      </div>
+    </div>
+
+    <h2>Tech Stack</h2>
+    <p>Built entirely with native Apple frameworks. No third-party dependencies for core features.</p>
+    <div class="tech-tags">
+      <span class="tech-tag">Swift</span>
+      <span class="tech-tag">SwiftUI</span>
+      <span class="tech-tag">Core Data</span>
+      <span class="tech-tag">Vision</span>
+      <span class="tech-tag">Barcode APIs</span>
+      <span class="tech-tag">PDFKit</span>
+      <span class="tech-tag">iOS 18+</span>
+    </div>
+
+    <h2>What I Learned</h2>
+    <p>Building Collectify Pro reinforced things I now apply to every project:</p>
+    <ul>
+      <li><strong>Build something you personally need</strong> — motivation stays high when you're your own user</li>
+      <li><strong>One killer feature beats ten average ones</strong> — barcode scanning made the whole app worth using</li>
+      <li><strong>Privacy is a real selling point</strong> — people genuinely care, especially for personal collections</li>
+      <li><strong>Data export builds trust</strong> — users adopt apps faster when they know they can leave anytime</li>
+    </ul>
+
+    <div class="stats-row">
+      <div class="stat-box"><strong>2.3MB</strong><span>App size</span></div>
+      <div class="stat-box"><strong>FREE</strong><span>No subscriptions</span></div>
+      <div class="stat-box"><strong>6</strong><span>Languages</span></div>
+      <div class="stat-box"><strong>5.0★</strong><span>User rating</span></div>
+    </div>
+
+    <div class="post-cta">
+      <h3>Try Collectify Pro</h3>
+      <p>Available now on the App Store — free, private, no strings attached.</p>
+      <div class="cta-btns">
+        <a href="#" class="btn-primary">Download on App Store</a>
+        <a href="../index.html" class="btn-ghost">← Back to portfolio</a>
+      </div>
+    </div>
+
   </div>
 
-  <h2>What I Learned</h2>
-  <ul>
-    <li>Build something you personally need</li>
-    <li>One killer feature beats ten average ones</li>
-    <li>Privacy is a real selling point</li>
-    <li>Data export builds user trust</li>
-  </ul>
-
-  <div class="stats">
-    <div class="stat"><strong>2.3MB</strong><br>App size</div>
-    <div class="stat"><strong>FREE</strong><br>No subscriptions</div>
-    <div class="stat"><strong>6</strong><br>Languages</div>
-    <div class="stat"><strong>5.0★</strong><br>User rating</div>
-  </div>
-
-  <div class="cta">
-    <h3>Try Collectify Pro</h3>
-    <p>Available now on the App Store.</p>
-    <a class="primary" href="#">Download</a>
-    <a class="secondary" href="../index.html">Back to portfolio</a>
-  </div>
-
-</main>
-
-<footer>
-  © 2025 Bruno Zayed · iOS Developer
-</footer>
+  <footer>
+    <p class="footer-copy">© 2026 Bruno Zayed · iOS Developer</p>
+    <a href="../index.html#blog" style="font-family:var(--font-mono);font-size:.7rem;color:var(--green)">← All posts</a>
+  </footer>
 
 </body>
 </html>
