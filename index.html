@@ -1,40 +1,860 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bruno Zayed — iOS Developer & Indie Maker</title>
+  <meta name="description" content="Bruno Zayed — iOS Developer building thoughtful, private and well-crafted apps." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono&display=swap" rel="stylesheet">
 
   <style>
+    /* ============ RESET ============ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    /* ============ TOKENS ============ */
     :root {
-      --primary: #007aff;
-      --accent: #5856d6;
-      --bg: #f5f5f7;
-      --glass: rgba(255,255,255,0.65);
-      --text: #1d1d1f;
-      --text-secondary: #6e6e73;
-      --border: rgba(0,0,0,0.08);
-      --shadow: 0 20px 40px rgba(0,0,0,0.08);
-      --radius: 20px;
+      --bg:       #080b0f;
+      --bg2:      #0e1318;
+      --surface:  rgba(255,255,255,0.04);
+      --border:   rgba(255,255,255,0.08);
+      --text:     #e8edf2;
+      --muted:    #5c6472;
+      --green:    #00ff7f;
+      --green2:   #00c962;
+      --blue:     #0a84ff;
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-mono:    'Space Mono', monospace;
+      --ease: cubic-bezier(0.23, 1, 0.32, 1);
     }
 
-    * { margin:0; padding:0; box-sizing:border-box; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
-    a { color: inherit; text-decoration:none; }
-
-    /* NAV */
-    header {
-      position: sticky; top:0; z-index:100;
-      backdrop-filter: blur(20px); background: rgba(245,245,247,0.8);
-      border-bottom:1px solid var(--border);
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
     }
-    .nav-container { max-width:1100px; margin:0 auto; padding:1rem 1.25rem; display:flex; justify-content:space-between; align-items:center; }
-    .logo { font-weight:700; font-size:1.1rem; }
-    .nav-links a { margin-left:1.25rem; color:var(--text-secondary); font-weight:500; }
-    .nav-links a:hover { color:var(--primary); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
 
-    /* HERO */
-    .hero { max-width:900px; margin:0 auto; padding:5rem 1.25rem 4rem; text-align:center; }
+    /* ============ NOISE OVERLAY ============ */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: .35;
+    }
+
+    /* ============ NAV ============ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 64px;
+      background: rgba(8,11,15,0.7);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+    }
+    .nav-logo img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta {
+      font-family: var(--font-mono);
+      font-size: .75rem;
+      background: transparent;
+      border: 1px solid var(--green);
+      color: var(--green);
+      padding: .45rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .nav-cta:hover { background: var(--green); color: #000; }
+
+    /* ============ HERO ============ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem clamp(1.5rem, 5vw, 4rem) 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute;
+      top: -200px; left: -100px;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,255,127,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-glow2 {
+      position: absolute;
+      bottom: -100px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(10,132,255,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      color: var(--green);
+      border: 1px solid rgba(0,255,127,0.25);
+      padding: .35rem .9rem;
+      border-radius: 999px;
+      margin-bottom: 2rem;
+      width: fit-content;
+      animation: fadeUp .8s var(--ease) both;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .4; transform: scale(.8); }
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 9vw, 7rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      max-width: 900px;
+      animation: fadeUp .9s .1s var(--ease) both;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--green) 0%, #00c8ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 540px;
+      animation: fadeUp 1s .2s var(--ease) both;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      animation: fadeUp 1s .3s var(--ease) both;
+    }
+    .btn-primary {
+      font-family: var(--font-mono);
+      font-size: .8rem;
+      background: var(--green);
+      color: #000;
+      padding: .8rem 1.75rem;
+      border-radius: 8px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      transition: transform .2s, box-shadow .2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,255,127,0.3);
+    }
+    .btn-ghost {
+      font-family: var(--font-mono);
+      font-size: .8rem;
+      background: transparent;
+      color: var(--text);
+      padding: .8rem 1.75rem;
+      border-radius: 8px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--green); color: var(--green); }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      font-size: .7rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+      animation: fadeUp 1s .5s var(--ease) both;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(var(--green), transparent);
+      animation: scrollLine 2s infinite;
+    }
+    @keyframes scrollLine {
+      0% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+      50% { opacity: 1; transform: scaleY(1); }
+      100% { opacity: 0; transform: scaleY(1); transform-origin: bottom; }
+    }
+
+    /* ============ SECTIONS ============ */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem clamp(1.5rem, 5vw, 4rem);
+    }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      color: var(--green);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin-bottom: .75rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      max-width: 500px;
+      margin-bottom: 3rem;
+    }
+
+    /* ============ DIVIDER LINE ============ */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 0 auto;
+    }
+
+    /* ============ APPS SECTION ============ */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: transform .3s var(--ease), border-color .3s, box-shadow .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .app-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,255,127,0.3), transparent);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .app-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,255,127,0.2);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .app-card:hover::before { opacity: 1; }
+    .app-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1a2a1a, #0a1f0a);
+      border: 1px solid rgba(0,255,127,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+    .app-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: .4rem;
+    }
+    .app-desc {
+      font-size: .9rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+    .app-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: .65rem;
+      color: var(--green2);
+      border: 1px solid rgba(0,201,98,0.2);
+      background: rgba(0,201,98,0.05);
+      padding: .2rem .6rem;
+      border-radius: 4px;
+    }
+    .tag.blue {
+      color: var(--blue);
+      border-color: rgba(10,132,255,0.25);
+      background: rgba(10,132,255,0.06);
+    }
+    .app-link {
+      margin-top: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      transition: gap .2s;
+    }
+    .app-link:hover { gap: .75rem; }
+
+    /* ============ BLOG SECTION ============ */
+    .blog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .blog-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 1.75rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      transition: background .2s;
+      cursor: pointer;
+      gap: 1rem;
+    }
+    .blog-item:last-child { border-bottom: none; }
+    .blog-item:hover { background: rgba(255,255,255,0.06); }
+    .blog-item-left {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex: 1;
+      min-width: 0;
+    }
+    .blog-num {
+      font-family: var(--font-mono);
+      font-size: .65rem;
+      color: var(--muted);
+      min-width: 24px;
+    }
+    .blog-info h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: .25rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .blog-info p {
+      font-size: .85rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+    .blog-tag {
+      font-family: var(--font-mono);
+      font-size: .65rem;
+      color: var(--blue);
+      background: rgba(10,132,255,0.08);
+      border: 1px solid rgba(10,132,255,0.2);
+      padding: .2rem .6rem;
+      border-radius: 4px;
+    }
+    .blog-arrow {
+      color: var(--muted);
+      font-size: 1rem;
+      transition: transform .2s, color .2s;
+    }
+    .blog-item:hover .blog-arrow { transform: translateX(4px); color: var(--green); }
+
+    /* ============ ABOUT SECTION ============ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: .95rem;
+      line-height: 1.8;
+    }
+    .about-text p strong { color: var(--text); }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1;
+      margin-bottom: .25rem;
+    }
+    .stat-label {
+      font-size: .8rem;
+      color: var(--muted);
+    }
+    .skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: 1.5rem;
+    }
+    .skill-pill {
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      padding: .35rem .9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: border-color .2s, color .2s;
+    }
+    .skill-pill:hover { border-color: var(--green); color: var(--green); }
+
+    /* ============ CONTACT SECTION ============ */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center top, rgba(0,255,127,0.05), transparent 70%);
+      pointer-events: none;
+    }
+    .contact-box h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: 1rem;
+    }
+    .contact-box p {
+      color: var(--muted);
+      max-width: 440px;
+      margin: 0 auto 2.5rem;
+    }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .contact-link {
+      font-family: var(--font-mono);
+      font-size: .78rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      border: 1px solid var(--border);
+      padding: .7rem 1.4rem;
+      border-radius: 8px;
+      transition: border-color .2s, color .2s, background .2s;
+      color: var(--muted);
+    }
+    .contact-link:hover { border-color: var(--green); color: var(--green); background: rgba(0,255,127,0.04); }
+    .contact-link.primary-link {
+      background: var(--green);
+      color: #000;
+      border-color: var(--green);
+      font-weight: 700;
+    }
+    .contact-link.primary-link:hover {
+      background: var(--green2);
+      border-color: var(--green2);
+      color: #000;
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem clamp(1.5rem, 5vw, 4rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-left {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      color: var(--muted);
+    }
+    .footer-right {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .footer-right a {
+      font-size: .8rem;
+      color: var(--muted);
+      transition: color .2s;
+    }
+    .footer-right a:hover { color: var(--green); }
+
+    /* ============ ANIMATIONS ============ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: .1s; }
+    .reveal-d2 { transition-delay: .2s; }
+    .reveal-d3 { transition-delay: .3s; }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .contact-box { padding: 2rem 1.5rem; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; }
+      .hero-actions a, .hero-actions button { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <img src="bz-icon.png" alt="BZ" />
+      Bruno Zayed
+    </a>
+    <ul class="nav-links">
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="apps.html">Web Apps</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+
+    <div class="hero-tag">Available for new projects</div>
+
+    <h1>
+      Crafting apps<br>
+      <span>people love</span><br>
+      to use.
+    </h1>
+
+    <p class="hero-sub">
+      iOS Developer & Indie Maker based in Japan. I build private, thoughtful and well-crafted apps — from idea to App Store.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#apps" class="btn-primary">View My Apps</a>
+      <a href="#contact" class="btn-ghost">Say Hello →</a>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      scroll
+    </div>
+  </section>
+
+  <!-- APPS -->
+  <div class="divider"></div>
+  <section class="section" id="apps">
+    <p class="section-label reveal">// Apps</p>
+    <h2 class="section-title reveal reveal-d1">Things I've shipped.</h2>
+    <p class="section-sub reveal reveal-d2">Focused apps built to solve real problems, crafted with care for privacy and user experience.</p>
+
+    <div class="apps-grid">
+      <div class="app-card reveal">
+        <div class="app-icon">💰</div>
+        <div class="app-name">Limitaê</div>
+        <p class="app-desc">A personal finance tracker focused on clarity and spending limits. Built to give you a clear picture without the noise.</p>
+        <div class="app-tags">
+          <span class="tag">SwiftUI</span>
+          <span class="tag">CoreData</span>
+          <span class="tag blue">Finance</span>
+        </div>
+        <a href="blog/limitae.html" class="app-link">Read story →</a>
+      </div>
+
+      <div class="app-card reveal reveal-d1">
+        <div class="app-icon">🎨</div>
+        <div class="app-name">Coffeepixel</div>
+        <p class="app-desc">Turn your photos into pixel art. A minimal editor designed to be fully offline and private. No cloud, no tracking.</p>
+        <div class="app-tags">
+          <span class="tag">Swift</span>
+          <span class="tag">CoreImage</span>
+          <span class="tag blue">Creative</span>
+        </div>
+        <a href="blog/coffeepixel.html" class="app-link">Read story →</a>
+      </div>
+
+      <div class="app-card reveal reveal-d2">
+        <div class="app-icon">✏️</div>
+        <div class="app-name">BZ Notes <span style="font-size:.75rem; color: var(--muted); font-weight:400;">(in dev)</span></div>
+        <p class="app-desc">An iPad note-taking app with Apple Pencil support, document import, AI integration and audio recording. GoodNotes-inspired.</p>
+        <div class="app-tags">
+          <span class="tag">PencilKit</span>
+          <span class="tag">SwiftUI</span>
+          <span class="tag blue">Productivity</span>
+        </div>
+        <span class="app-link" style="cursor:default; opacity:.5;">Coming soon</span>
+      </div>
+
+      <div class="app-card reveal reveal-d3">
+        <div class="app-icon">🍽️</div>
+        <div class="app-name">Recipe AI <span style="font-size:.75rem; color: var(--muted); font-weight:400;">(in dev)</span></div>
+        <p class="app-desc">Extract structured recipes from Instagram screenshots using Apple's on-device Vision framework. Private by design.</p>
+        <div class="app-tags">
+          <span class="tag">Vision</span>
+          <span class="tag">Foundation Models</span>
+          <span class="tag blue">AI</span>
+        </div>
+        <span class="app-link" style="cursor:default; opacity:.5;">Coming soon</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <div class="divider"></div>
+  <section class="section" id="blog">
+    <p class="section-label reveal">// Blog</p>
+    <h2 class="section-title reveal reveal-d1">Building in public.</h2>
+    <p class="section-sub reveal reveal-d2">Stories, process notes and lessons from shipping indie apps.</p>
+
+    <div class="blog-list reveal">
+      <a href="blog/limitae.html" class="blog-item">
+        <div class="blog-item-left">
+          <span class="blog-num">01</span>
+          <div class="blog-info">
+            <h3>How I Built Limitaê</h3>
+            <p>The journey of creating a personal finance tracker with SwiftUI</p>
+          </div>
+        </div>
+        <div class="blog-meta">
+          <span class="blog-tag">Finance</span>
+          <span class="blog-arrow">→</span>
+        </div>
+      </a>
+
+      <a href="blog/coffeepixel.html" class="blog-item">
+        <div class="blog-item-left">
+          <span class="blog-num">02</span>
+          <div class="blog-info">
+            <h3>Coffeepixel: From Idea to Launch</h3>
+            <p>Turning photos into pixel art and shipping an indie app</p>
+          </div>
+        </div>
+        <div class="blog-meta">
+          <span class="blog-tag">Design</span>
+          <span class="blog-arrow">→</span>
+        </div>
+      </a>
+
+      <a href="blog/super-calculadora.html" class="blog-item">
+        <div class="blog-item-left">
+          <span class="blog-num">03</span>
+          <div class="blog-info">
+            <h3>Flutter Bridge Calculator</h3>
+            <p>Mixing Flutter UI with native Swift performance</p>
+          </div>
+        </div>
+        <div class="blog-meta">
+          <span class="blog-tag">Flutter</span>
+          <span class="blog-arrow">→</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <div class="divider"></div>
+  <section class="section" id="about">
+    <p class="section-label reveal">// About</p>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <h2 class="section-title">Developer.<br>Maker. Minimalist.</h2>
+        <p>I'm Bruno — an iOS developer who builds apps for the Apple ecosystem. I care deeply about <strong>privacy, craft and user experience</strong>.</p>
+        <p>I'm an indie maker at heart. Every app I ship starts as something I personally need — built slowly, iterated with care, and shipped when it's truly ready.</p>
+        <p>Currently building <strong>BZ Notes</strong> (an iPad note-taking app with PencilKit) and exploring on-device AI with Apple's Foundation Models.</p>
+        <div class="skills-row">
+          <span class="skill-pill">Swift</span>
+          <span class="skill-pill">SwiftUI</span>
+          <span class="skill-pill">UIKit</span>
+          <span class="skill-pill">PencilKit</span>
+          <span class="skill-pill">CoreData</span>
+          <span class="skill-pill">Vision</span>
+          <span class="skill-pill">Xcode</span>
+          <span class="skill-pill">Flutter</span>
+          <span class="skill-pill">Git</span>
+        </div>
+      </div>
+      <div class="about-stats reveal reveal-d2">
+        <div class="stat-card">
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Apps shipped</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Curiosity</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Privacy-first</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">🇯🇵</div>
+          <div class="stat-label">Based in Japan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="divider"></div>
+  <section class="section" id="contact">
+    <div class="contact-box reveal">
+      <h2>Let's build something<br><span style="color:var(--green)">worth using.</span></h2>
+      <p>Have an idea, a collaboration in mind, or just want to say hi? My inbox is open.</p>
+      <div class="contact-links">
+        <a href="mailto:brunozay@gmail.com" class="contact-link primary-link">
+          ✉ Email Me
+        </a>
+        <a href="https://github.com/zaysaura" target="_blank" class="contact-link">
+          ⌥ GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/bruno-zayed-7b85a285/" target="_blank" class="contact-link">
+          ◈ LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">
+      © 2026 Bruno Zayed — Built with Swift & curiosity ☕
+    </div>
+    <div class="footer-right">
+      <a href="apps.html">Web Apps</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://github.com/zaysaura" target="_blank">GitHub</a>
+    </div>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => obs.observe(el));
+
+    // Smooth nav active state
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--green)' : '';
+      });
+    });
+  </script>
+</body>
+</html>    .hero { max-width:900px; margin:0 auto; padding:5rem 1.25rem 4rem; text-align:center; }
     .hero h1 { font-size:clamp(2.4rem,6vw,3.6rem); background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:1rem; }
     .hero p { color:var(--text-secondary); font-size:1.1rem; max-width:620px; margin:0 auto; }
 
