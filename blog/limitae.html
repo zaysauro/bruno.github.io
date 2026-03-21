@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Limitaê — A Private Finance Tracker · Bruno Zayed</title>
-  <meta name="description" content="How I built Limitaê — a personal finance tracker focused on clarity and spending limits, with SwiftUI." />
+  <title>Coffeepixel — From Idea to Launch · Bruno Zayed</title>
+  <meta name="description" content="How I built Coffeepixel — a minimal pixel art editor that turns photos into pixel art, fully offline." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,32 +14,20 @@
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
       --bg:#080b0f; --surface:rgba(255,255,255,0.04); --border:rgba(255,255,255,0.08);
-      --text:#e8edf2; --muted:#5c6472; --green:#00ff7f; --green2:#00c962;
-      --blue:#0a84ff; --accent:#00c962;
+      --text:#e8edf2; --muted:#5c6472; --green:#00ff7f; --accent:#ff9f40;
       --font-display:'Syne',sans-serif; --font-body:'DM Sans',sans-serif; --font-mono:'Space Mono',monospace;
-      --ease:cubic-bezier(0.23,1,0.32,1);
     }
     body { font-family:var(--font-body); background:var(--bg); color:var(--text); line-height:1.8; }
     a { color:var(--green); text-decoration:none; }
     a:hover { text-decoration:underline; }
-    body::before {
-      content:''; position:fixed; inset:0;
-      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events:none; z-index:999; opacity:.35;
-    }
-    nav {
-      position:sticky; top:0; z-index:100;
-      display:flex; align-items:center; justify-content:space-between;
-      padding:0 clamp(1.5rem,5vw,4rem); height:64px;
-      background:rgba(8,11,15,0.85); backdrop-filter:blur(24px);
-      border-bottom:1px solid var(--border);
-    }
+    body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events:none; z-index:999; opacity:.35; }
+    nav { position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 clamp(1.5rem,5vw,4rem); height:64px; background:rgba(8,11,15,0.85); backdrop-filter:blur(24px); border-bottom:1px solid var(--border); }
     .nav-logo { display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:700; font-size:1rem; color:var(--text); text-decoration:none; }
     .nav-logo img { width:28px; height:28px; border-radius:7px; }
     .nav-back { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); display:flex; align-items:center; gap:.4rem; transition:color .2s; text-decoration:none; }
     .nav-back:hover { color:var(--green); text-decoration:none; }
     .post-hero { max-width:760px; margin:0 auto; padding:4.5rem clamp(1.5rem,5vw,2rem) 3rem; }
-    .post-tag { display:inline-block; font-family:var(--font-mono); font-size:.68rem; color:var(--green); background:rgba(0,255,127,0.08); border:1px solid rgba(0,255,127,0.2); padding:.25rem .75rem; border-radius:4px; margin-bottom:1.25rem; letter-spacing:.08em; text-transform:uppercase; }
+    .post-tag { display:inline-block; font-family:var(--font-mono); font-size:.68rem; color:var(--accent); background:rgba(255,159,64,0.1); border:1px solid rgba(255,159,64,0.25); padding:.25rem .75rem; border-radius:4px; margin-bottom:1.25rem; letter-spacing:.08em; text-transform:uppercase; }
     .post-hero h1 { font-family:var(--font-display); font-size:clamp(2rem,5vw,3.25rem); font-weight:800; letter-spacing:-.03em; line-height:1.1; margin-bottom:1rem; }
     .post-hero .lead { font-size:1.1rem; color:var(--muted); max-width:600px; margin-bottom:1.5rem; }
     .post-meta { font-family:var(--font-mono); font-size:.7rem; color:var(--muted); display:flex; gap:1.5rem; flex-wrap:wrap; }
@@ -47,16 +35,15 @@
     .post-content { max-width:760px; margin:0 auto; padding:3rem clamp(1.5rem,5vw,2rem) 5rem; }
     .post-content p { font-size:.975rem; color:#b0bac5; margin-bottom:1.25rem; line-height:1.85; }
     .post-content h2 { font-family:var(--font-display); font-size:1.6rem; font-weight:700; letter-spacing:-.02em; color:var(--text); margin:3rem 0 1rem; padding-top:1rem; border-top:1px solid var(--border); }
-    .post-content h3 { font-family:var(--font-display); font-size:1.1rem; font-weight:600; color:var(--text); margin:2rem 0 .75rem; }
     .post-content ul { padding-left:0; list-style:none; margin:.5rem 0 1.5rem; display:flex; flex-direction:column; gap:.5rem; }
     .post-content li { font-size:.95rem; color:#b0bac5; padding-left:1.25rem; position:relative; }
     .post-content li::before { content:'›'; position:absolute; left:0; color:var(--green); font-weight:bold; }
     strong { color:var(--text); }
-    .quote { border-left:3px solid var(--green); background:rgba(0,255,127,0.04); border-radius:0 12px 12px 0; padding:1.25rem 1.5rem; margin:1.75rem 0; font-style:italic; color:var(--muted); font-size:.975rem; }
+    .quote { border-left:3px solid var(--accent); background:rgba(255,159,64,0.04); border-radius:0 12px 12px 0; padding:1.25rem 1.5rem; margin:1.75rem 0; font-style:italic; color:var(--muted); font-size:.975rem; }
     .intro-box { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.5rem; margin-bottom:2.5rem; font-size:.975rem; color:var(--muted); line-height:1.8; }
     .card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin:1.5rem 0 2rem; }
     .feature-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem; transition:border-color .2s,transform .2s; }
-    .feature-card:hover { border-color:rgba(0,255,127,0.25); transform:translateY(-3px); }
+    .feature-card:hover { border-color:rgba(255,159,64,0.25); transform:translateY(-3px); }
     .feature-card h4 { font-family:var(--font-display); font-size:.95rem; font-weight:600; margin-bottom:.4rem; color:var(--text); }
     .feature-card p { font-size:.85rem !important; margin:0 !important; }
     .stats-row { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:1rem; margin:2rem 0; }
@@ -66,7 +53,7 @@
     .tech-tags { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 1.5rem; }
     .tech-tag { font-family:var(--font-mono); font-size:.68rem; padding:.3rem .75rem; border-radius:5px; background:rgba(255,255,255,0.04); border:1px solid var(--border); color:var(--muted); }
     .post-cta { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:2.5rem; text-align:center; margin-top:3.5rem; position:relative; overflow:hidden; }
-    .post-cta::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at top,rgba(0,255,127,0.05),transparent 70%); pointer-events:none; }
+    .post-cta::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at top,rgba(255,159,64,0.05),transparent 70%); pointer-events:none; }
     .post-cta h3 { font-family:var(--font-display); font-size:1.4rem; font-weight:700; margin-bottom:.5rem; }
     .post-cta p { margin-bottom:1.5rem; }
     .cta-btns { display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; }
@@ -82,20 +69,18 @@
 <body>
 
   <nav>
-    <a href="../index.html" class="nav-logo">
-      <img src="../bz-icon.png" alt="BZ" />Bruno Zayed
-    </a>
+    <a href="../index.html" class="nav-logo"><img src="../bz-icon.png" alt="BZ" />Bruno Zayed</a>
     <a href="../index.html#blog" class="nav-back">← Back to blog</a>
   </nav>
 
   <div class="post-hero">
-    <div class="post-tag">Finance</div>
-    <h1>Limitaê:<br>Spending Limits That Actually Work</h1>
-    <p class="lead">Most finance apps drown you in charts. I wanted one that just shows you when to stop spending. So I built it.</p>
+    <div class="post-tag">iOS · Design</div>
+    <h1>Coffeepixel:<br>From Idea to Launch</h1>
+    <p class="lead">I wanted to turn my photos into pixel art. No app did it simply enough. So I built one — offline, private and minimal.</p>
     <div class="post-meta">
-      <span>📅 November 2024</span>
-      <span>⏱ 10 min read</span>
-      <span>🛠 SwiftUI & CoreData</span>
+      <span>📅 December 2024</span>
+      <span>⏱ 8 min read</span>
+      <span>🛠 Swift & CoreImage</span>
     </div>
   </div>
 
@@ -104,43 +89,44 @@
   <div class="post-content">
 
     <div class="intro-box">
-      Limitaê is a personal finance tracker focused on one thing: clarity. Not graphs, not net worth projections — just a clear answer to "can I spend this right now?"
+      Coffeepixel is a minimal pixel art editor for iPhone. You pick a photo, choose a pixel size, and get a pixel art version instantly. No accounts, no cloud, no watermarks. Just the art.
     </div>
 
-    <h2>The Problem</h2>
-    <p>I tried every finance app. They all had the same issue: too much information, not enough clarity. What I actually needed was simple — a visual limit that told me how much I had left to spend this month, per category.</p>
+    <h2>Why I Built It</h2>
+    <p>I love pixel art. I wanted to pixelate my own photos — just for fun. The apps I found either had aggressive monetization, required sign-ups, or were just ugly to use.</p>
 
     <div class="quote">
-      "I don't need a dashboard. I need a number that tells me when to stop."
+      "Every single pixel art app felt like it was designed to frustrate you into paying."
     </div>
 
-    <p>So I designed Limitaê around that single idea: set limits, track spending against them, get out of the way.</p>
+    <p>I wanted something that felt like a tool, not a product funnel. Minimal, fast, beautiful. One screen, one action, one result.</p>
 
-    <h2>Core Design Decisions</h2>
+    <h2>The Design Process</h2>
+    <p>I started with constraints. The whole app had to work in one gesture — pick photo, adjust slider, export. No onboarding. No paywall. No permission requests beyond the photo library.</p>
     <ul>
-      <li><strong>One screen to rule them all</strong> — the home screen shows every limit at a glance</li>
-      <li><strong>Add an expense in under 3 taps</strong> — speed is everything in daily use</li>
-      <li><strong>No accounts, no cloud</strong> — your financial data stays on your device</li>
-      <li><strong>Color-coded limits</strong> — green means safe, yellow means careful, red means stop</li>
+      <li><strong>CoreImage for pixel processing</strong> — fast, native, no dependencies</li>
+      <li><strong>Single-screen UI</strong> — everything visible at once, nothing hidden in menus</li>
+      <li><strong>Live preview</strong> — changes render in real time as you drag the slider</li>
+      <li><strong>Export as PNG or GIF</strong> — because animated pixel art is just better</li>
     </ul>
 
     <h2>Features</h2>
     <div class="card-grid">
       <div class="feature-card">
-        <h4>📊 Spending Limits</h4>
-        <p>Set monthly limits per category and watch them fill up in real time.</p>
+        <h4>🖼 Photo to Pixel Art</h4>
+        <p>Instantly convert any photo with a single slider. Real-time preview as you adjust.</p>
       </div>
       <div class="feature-card">
-        <h4>⚡ Quick Add</h4>
-        <p>Log an expense in seconds — no friction between the purchase and the record.</p>
+        <h4>🎨 Palette Editor</h4>
+        <p>Customize the color palette or use one of the built-in retro presets.</p>
       </div>
       <div class="feature-card">
-        <h4>📅 Monthly Reset</h4>
-        <p>Limits reset automatically each month. Clean slate, every time.</p>
+        <h4>🎞 GIF Export</h4>
+        <p>Export animated pixel art GIFs directly from a video clip.</p>
       </div>
       <div class="feature-card">
-        <h4>🔒 100% Private</h4>
-        <p>No server, no sync, no account. Your data never leaves your phone.</p>
+        <h4>🔒 Fully Offline</h4>
+        <p>No internet required. No account. No watermark. Ever.</p>
       </div>
     </div>
 
@@ -148,28 +134,30 @@
     <div class="tech-tags">
       <span class="tech-tag">Swift</span>
       <span class="tech-tag">SwiftUI</span>
-      <span class="tech-tag">CoreData</span>
-      <span class="tech-tag">WidgetKit</span>
-      <span class="tech-tag">iOS 17+</span>
+      <span class="tech-tag">CoreImage</span>
+      <span class="tech-tag">AVFoundation</span>
+      <span class="tech-tag">PhotosUI</span>
+      <span class="tech-tag">iOS 16+</span>
     </div>
 
     <h2>What I Learned</h2>
     <ul>
-      <li><strong>Constraints produce better design</strong> — limiting the feature set forced clarity</li>
-      <li><strong>Speed of input is UX</strong> — if logging an expense is slow, users stop logging</li>
-      <li><strong>Local-first is a feature, not a limitation</strong> — users love knowing their data is theirs</li>
+      <li><strong>One feature done right beats many done poorly</strong> — the slider is the whole app</li>
+      <li><strong>Real-time preview is non-negotiable</strong> — users need to see changes instantly</li>
+      <li><strong>Offline-first removes all friction</strong> — no loading states, no errors, just the app</li>
+      <li><strong>App Store screenshots are half the product</strong> — I spent as much time on them as the UI</li>
     </ul>
 
     <div class="stats-row">
-      <div class="stat-box"><strong>3.1MB</strong><span>App size</span></div>
-      <div class="stat-box"><strong>&lt;3</strong><span>Taps to log</span></div>
-      <div class="stat-box"><strong>FREE</strong><span>Always</span></div>
-      <div class="stat-box"><strong>4.9★</strong><span>Rating</span></div>
+      <div class="stat-box"><strong>1.8MB</strong><span>App size</span></div>
+      <div class="stat-box"><strong>0</strong><span>Permissions needed</span></div>
+      <div class="stat-box"><strong>FREE</strong><span>No paywall</span></div>
+      <div class="stat-box"><strong>4.8★</strong><span>Rating</span></div>
     </div>
 
     <div class="post-cta">
-      <h3>Try Limitaê</h3>
-      <p>Free on the App Store. No subscription, no tracking, no nonsense.</p>
+      <h3>Try Coffeepixel</h3>
+      <p>Free on the App Store. Turn your photos into pixel art in seconds.</p>
       <div class="cta-btns">
         <a href="#" class="btn-primary">Download on App Store</a>
         <a href="../index.html" class="btn-ghost">← Back to portfolio</a>
