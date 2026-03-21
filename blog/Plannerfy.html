@@ -1,334 +1,157 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Plannerfy: Organize Your Life — Bruno Zayed</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plannerfy — Travel Planning for Real People · Bruno Zayed</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono&display=swap" rel="stylesheet">
 
-/* ====== DESIGN TOKENS ====== */
-:root {
-    --bg: #f5f5f7;
-    --surface: rgba(255,255,255,0.75);
-    --border: rgba(0,0,0,0.08);
-    --text: #1d1d1f;
-    --text-secondary: #6e6e73;
-    --accent: #6b6bff;
-}
-
-/* ====== BASE (MOBILE FIRST) ====== */
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    font-size: 16px;
-}
-
-nav {
-    position: sticky;
-    top: 0;
-    background: rgba(255,255,255,0.6);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
-    z-index: 100;
-}
-
-.nav-container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0.9rem 1.25rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-weight: 600;
-    text-decoration: none;
-    color: var(--text);
-}
-
-.back-link {
-    text-decoration: none;
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-}
-
-/* ====== HERO ====== */
-.hero-post {
-    padding: 3rem 1.25rem 2.5rem;
-    text-align: center;
-}
-
-.hero-post h1 {
-    font-size: clamp(1.9rem, 7vw, 2.6rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-}
-
-.post-meta-hero {
-    margin-top: 1.25rem;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    display: flex;
-    justify-content: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-}
-
-/* ====== CONTENT ====== */
-.container {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 1.5rem 1.25rem 3rem;
-}
-
-.intro-box {
-    background: var(--surface);
-    backdrop-filter: blur(20px);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 1.5rem;
-    margin-bottom: 2.5rem;
-    color: var(--text-secondary);
-    font-size: 1rem;
-}
-
-h2 {
-    margin: 2.5rem 0 1.25rem;
-    font-size: 1.5rem;
-    letter-spacing: -0.01em;
-}
-
-h3 {
-    margin: 1.75rem 0 1rem;
-    font-size: 1.25rem;
-}
-
-p {
-    margin-bottom: 1.25rem;
-    font-size: 1rem;
-}
-
-ul {
-    margin: 1rem 0 1.5rem 1.25rem;
-}
-
-li {
-    margin-bottom: 0.6rem;
-}
-
-/* ====== QUOTES ====== */
-.quote-box {
-    background: var(--surface);
-    border-left: 4px solid var(--accent);
-    border-radius: 14px;
-    padding: 1.25rem;
-    margin: 2rem 0;
-    font-style: italic;
-    color: var(--text-secondary);
-}
-
-/* ====== FEATURES ====== */
-.feature-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-    margin: 2rem 0;
-}
-
-.feature-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 1.25rem;
-}
-
-.feature-card h4 {
-    margin-bottom: 0.4rem;
-}
-
-.feature-card p {
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-}
-
-/* ====== CTA ====== */
-.cta-section {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 2rem 1.5rem;
-    text-align: center;
-    margin-top: 3.5rem;
-}
-
-.cta-section a {
-    display: inline-block;
-    padding: 0.85rem 1.6rem;
-    border-radius: 999px;
-    background: var(--accent);
-    color: white;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-/* ====== FOOTER ====== */
-footer {
-    margin-top: 4rem;
-    padding: 2rem 1.25rem;
-    text-align: center;
-    color: var(--text-secondary);
-    font-size: 0.85rem;
-}
-
-/* ====== DESKTOP ENHANCEMENTS ====== */
-@media (min-width: 768px) {
-
-    body {
-        line-height: 1.8;
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg:#080b0f; --surface:rgba(255,255,255,0.04); --border:rgba(255,255,255,0.08);
+      --text:#e8edf2; --muted:#5c6472; --green:#00ff7f; --accent:#0a84ff;
+      --font-display:'Syne',sans-serif; --font-body:'DM Sans',sans-serif; --font-mono:'Space Mono',monospace;
     }
-
-    .hero-post {
-        padding: 6rem 2rem 4rem;
-    }
-
-    .container {
-        padding: 2.5rem 2rem 4rem;
-    }
-
-    .intro-box {
-        font-size: 1.1rem;
-        padding: 2rem;
-    }
-
-    h2 {
-        font-size: 1.8rem;
-    }
-
-    p {
-        font-size: 1.05rem;
-    }
-
-    .feature-grid {
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    }
-
-    .feature-card {
-        padding: 1.5rem;
-    }
-}
-</style>
+    body { font-family:var(--font-body); background:var(--bg); color:var(--text); line-height:1.8; }
+    a { color:var(--green); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events:none; z-index:999; opacity:.35; }
+    nav { position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 clamp(1.5rem,5vw,4rem); height:64px; background:rgba(8,11,15,0.85); backdrop-filter:blur(24px); border-bottom:1px solid var(--border); }
+    .nav-logo { display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:700; font-size:1rem; color:var(--text); text-decoration:none; }
+    .nav-logo img { width:28px; height:28px; border-radius:7px; }
+    .nav-back { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); text-decoration:none; transition:color .2s; }
+    .nav-back:hover { color:var(--green); }
+    .post-hero { max-width:760px; margin:0 auto; padding:4.5rem clamp(1.5rem,5vw,2rem) 3rem; }
+    .post-tag { display:inline-block; font-family:var(--font-mono); font-size:.68rem; color:var(--accent); background:rgba(10,132,255,0.08); border:1px solid rgba(10,132,255,0.2); padding:.25rem .75rem; border-radius:4px; margin-bottom:1.25rem; letter-spacing:.08em; text-transform:uppercase; }
+    .post-hero h1 { font-family:var(--font-display); font-size:clamp(2rem,5vw,3.25rem); font-weight:800; letter-spacing:-.03em; line-height:1.1; margin-bottom:1rem; }
+    .post-hero .lead { font-size:1.1rem; color:var(--muted); max-width:600px; margin-bottom:1.5rem; }
+    .post-meta { font-family:var(--font-mono); font-size:.7rem; color:var(--muted); display:flex; gap:1.5rem; flex-wrap:wrap; }
+    .divider { width:100%; height:1px; background:linear-gradient(90deg,transparent,var(--border),transparent); }
+    .post-content { max-width:760px; margin:0 auto; padding:3rem clamp(1.5rem,5vw,2rem) 5rem; }
+    .post-content p { font-size:.975rem; color:#b0bac5; margin-bottom:1.25rem; line-height:1.85; }
+    .post-content h2 { font-family:var(--font-display); font-size:1.6rem; font-weight:700; letter-spacing:-.02em; color:var(--text); margin:3rem 0 1rem; padding-top:1rem; border-top:1px solid var(--border); }
+    .post-content ul { padding-left:0; list-style:none; margin:.5rem 0 1.5rem; display:flex; flex-direction:column; gap:.5rem; }
+    .post-content li { font-size:.95rem; color:#b0bac5; padding-left:1.25rem; position:relative; }
+    .post-content li::before { content:'›'; position:absolute; left:0; color:var(--green); font-weight:bold; }
+    strong { color:var(--text); }
+    .quote { border-left:3px solid var(--accent); background:rgba(10,132,255,0.04); border-radius:0 12px 12px 0; padding:1.25rem 1.5rem; margin:1.75rem 0; font-style:italic; color:var(--muted); font-size:.975rem; }
+    .intro-box { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.5rem; margin-bottom:2.5rem; font-size:.975rem; color:var(--muted); }
+    .card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin:1.5rem 0 2rem; }
+    .feature-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem; transition:border-color .2s,transform .2s; }
+    .feature-card:hover { border-color:rgba(10,132,255,0.25); transform:translateY(-3px); }
+    .feature-card h4 { font-family:var(--font-display); font-size:.95rem; font-weight:600; margin-bottom:.4rem; color:var(--text); }
+    .feature-card p { font-size:.85rem !important; margin:0 !important; }
+    .tech-tags { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 1.5rem; }
+    .tech-tag { font-family:var(--font-mono); font-size:.68rem; padding:.3rem .75rem; border-radius:5px; background:rgba(255,255,255,0.04); border:1px solid var(--border); color:var(--muted); }
+    .post-cta { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:2.5rem; text-align:center; margin-top:3.5rem; }
+    .post-cta h3 { font-family:var(--font-display); font-size:1.4rem; font-weight:700; margin-bottom:.5rem; }
+    .post-cta p { margin-bottom:1.5rem; }
+    .cta-btns { display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; }
+    .btn-primary { font-family:var(--font-mono); font-size:.78rem; background:var(--green); color:#000; padding:.75rem 1.75rem; border-radius:8px; font-weight:700; transition:transform .2s; }
+    .btn-primary:hover { transform:translateY(-2px); text-decoration:none; }
+    .btn-ghost { font-family:var(--font-mono); font-size:.78rem; background:transparent; color:var(--muted); padding:.75rem 1.75rem; border-radius:8px; border:1px solid var(--border); transition:border-color .2s,color .2s; }
+    .btn-ghost:hover { border-color:var(--green); color:var(--green); text-decoration:none; }
+    footer { border-top:1px solid var(--border); padding:1.5rem clamp(1.5rem,5vw,4rem); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+    .footer-copy { font-family:var(--font-mono); font-size:.7rem; color:var(--muted); }
+  </style>
 </head>
-
 <body>
 
-<nav>
-    <div class="nav-container">
-        <a class="logo" href="../index.html">Bruno Zayed</a>
-        <a class="back-link" href="../index.html#blog">Back to blog</a>
-    </div>
-</nav>
+  <nav>
+    <a href="../index.html" class="nav-logo"><img src="../bz-icon.png" alt="BZ" />Bruno Zayed</a>
+    <a href="../index.html#blog" class="nav-back">← Back to blog</a>
+  </nav>
 
-<section class="hero-post">
-    <h1>Plannerfy: Organize Your Days, Live Your Best Life</h1>
-    <div class="post-meta-hero">
-        <span>January 2026</span>
-        <span>10 min read</span>
-        <span>SwiftUI · Productivity</span>
+  <div class="post-hero">
+    <div class="post-tag">Travel</div>
+    <h1>Plannerfy:<br>Trip Planning for Real People</h1>
+    <p class="lead">Trip planning apps are built for power users. Plannerfy was built for everyone else — simple, fast and offline-first.</p>
+    <div class="post-meta">
+      <span>📅 October 2024</span>
+      <span>⏱ 7 min read</span>
+      <span>🛠 SwiftUI & MapKit</span>
     </div>
-</section>
+  </div>
 
-<div class="container">
+  <div class="divider"></div>
+
+  <div class="post-content">
 
     <div class="intro-box">
-        Life gets messy when your mind is juggling tasks, events, goals, and ideas.
-        I built Plannerfy to bring calm to that chaos — a personal planner that feels intuitive,
-        beautiful, and effortless to use every single day.
+      Plannerfy is a lightweight travel planner that helps you organize trips without the complexity of enterprise-grade tools. Day-by-day itineraries, offline maps, packing lists — all in one clean app.
     </div>
 
-    <h2>The Problem</h2>
-    <p>
-        Calendars, reminders, notes, habit trackers… productivity apps are everywhere,
-        but none felt quite right. Some were bloated. Others were rigid.
-        Most forced me to adapt my life to their rules.
-    </p>
+    <h2>The Problem with Trip Planners</h2>
+    <p>Most travel apps are either too simple (just a notes app with a map) or overwhelmingly complex (built for travel agents, not regular people). There was a clear gap for something in between.</p>
 
-    <h2>What Plannerfy Aims to Be</h2>
-
-    <div class="quote-box">
-        “Plannerfy is your digital planning companion — it organizes your schedule without
-        distracting you from living it.”
+    <div class="quote">
+      "I just want to know what I'm doing on Tuesday in Tokyo. I don't need a Kanban board for my vacation."
     </div>
 
+    <h2>Design Philosophy</h2>
     <ul>
-        <li>Clean and focused</li>
-        <li>Flexible and personal</li>
-        <li>Elegant by design</li>
-        <li>Private by default</li>
-        <li>Fast and frictionless</li>
+      <li><strong>Day-by-day view</strong> — the core of every trip, immediately visible</li>
+      <li><strong>Drag to reorder</strong> — plans change, the app should adapt instantly</li>
+      <li><strong>Offline maps</strong> — no roaming charges just to check where you're going</li>
+      <li><strong>Packing lists</strong> — attached to each trip, not floating in a separate app</li>
     </ul>
 
-    <h2>Key Features</h2>
-
-    <div class="feature-grid">
-        <div class="feature-card">
-            <h4>Daily Planning</h4>
-            <p>Quickly organize your day with intuitive time blocks.</p>
-        </div>
-
-        <div class="feature-card">
-            <h4>Notes & Ideas</h4>
-            <p>Capture thoughts without losing context.</p>
-        </div>
-
-        <div class="feature-card">
-            <h4>Goals Tracking</h4>
-            <p>Turn long-term goals into actionable steps.</p>
-        </div>
-
-        <div class="feature-card">
-            <h4>Reminders</h4>
-            <p>Stay on track without notification overload.</p>
-        </div>
-
-        <div class="feature-card">
-            <h4>Flexible Views</h4>
-            <p>Daily, weekly, and monthly perspectives.</p>
-        </div>
-
-        <div class="feature-card">
-            <h4>100% Private</h4>
-            <p>No accounts. No cloud. Your data stays with you.</p>
-        </div>
+    <h2>Features</h2>
+    <div class="card-grid">
+      <div class="feature-card">
+        <h4>🗓 Day View</h4>
+        <p>See your full itinerary day by day. Add, edit and reorder activities instantly.</p>
+      </div>
+      <div class="feature-card">
+        <h4>🗺 Offline Maps</h4>
+        <p>Save map areas before you travel. Works without internet abroad.</p>
+      </div>
+      <div class="feature-card">
+        <h4>🧳 Packing Lists</h4>
+        <p>Smart packing checklists that adapt to your destination and trip length.</p>
+      </div>
+      <div class="feature-card">
+        <h4>💸 Budget Tracker</h4>
+        <p>Set a trip budget and log expenses as you go. Simple and fast.</p>
+      </div>
     </div>
 
-    <h2>Behind the Scenes</h2>
-    <p>
-        Plannerfy is built with SwiftUI and optimized for performance and clarity.
-        Every design decision follows one rule: remove friction so focus can flourish.
-    </p>
-
-    <div class="cta-section">
-        <h3>Try Plannerfy</h3>
-        <p>Available now on the App Store.</p>
-        <a href="https://apps.apple.com/jp/app/plannerfy/id6756053402?l=en-US">
-            Download Plannerfy
-        </a>
+    <h2>Tech Stack</h2>
+    <div class="tech-tags">
+      <span class="tech-tag">Swift</span>
+      <span class="tech-tag">SwiftUI</span>
+      <span class="tech-tag">MapKit</span>
+      <span class="tech-tag">CoreLocation</span>
+      <span class="tech-tag">CoreData</span>
+      <span class="tech-tag">iOS 17+</span>
     </div>
 
-</div>
+    <h2>What I Learned</h2>
+    <ul>
+      <li><strong>Offline-first is not optional for travel apps</strong> — users are abroad with no data</li>
+      <li><strong>Drag-and-drop is worth every hour of implementation</strong> — users expect it</li>
+      <li><strong>Scope creep kills indie apps</strong> — I cut 4 features before launch and the app is better for it</li>
+    </ul>
 
-<footer>
-    © 2026 Bruno Zayed · iOS Developer
-</footer>
+    <div class="post-cta">
+      <h3>Try Plannerfy</h3>
+      <p>Free on the App Store. Plan your next trip in minutes.</p>
+      <div class="cta-btns">
+        <a href="#" class="btn-primary">Download on App Store</a>
+        <a href="../index.html" class="btn-ghost">← Back to portfolio</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p class="footer-copy">© 2026 Bruno Zayed · iOS Developer</p>
+    <a href="../index.html#blog" style="font-family:var(--font-mono);font-size:.7rem;color:var(--green)">← All posts</a>
+  </footer>
 
 </body>
 </html>
