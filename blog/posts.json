@@ -3,42 +3,42 @@
     "title": "Limitaê",
     "url": "blog/limitae.html",
     "tag": "Finance",
-    "excerpt": "The journey of creating a simple, private finance app.",
+    "excerpt": "The journey of creating a simple, private finance tracker with SwiftUI.",
     "icon": "💰"
-  },
-  {
-    "title": "DeskMate Organizer",
-    "url": "blog/deskmate.html",
-    "tag": "macOS",
-    "excerpt": "An automatic desktop organizer for macOS.",
-    "icon": "🖥️"
-  },
-  {
-    "title": "Plannerfy",
-    "url": "blog/plannerfy.html",
-    "tag": "Travel",
-    "excerpt": "Travel planning made by real people.",
-    "icon": "✈️"
-  },
-  {
-    "title": "Collectify",
-    "url": "blog/CollectifyPro.html",
-    "tag": "iOS",
-    "excerpt": "What I learned building an app for collectors.",
-    "icon": "📦"
   },
   {
     "title": "Coffeepixel",
     "url": "blog/coffeepixel.html",
     "tag": "iOS",
-    "excerpt": "Super simple app to turn photos into Pixel Art.",
+    "excerpt": "Turning photos into pixel art and shipping a fully offline indie app.",
     "icon": "☕"
+  },
+  {
+    "title": "Collectify Pro",
+    "url": "blog/CollectifyPro.html",
+    "tag": "iOS",
+    "excerpt": "What I learned building a universal collection tracker for every collector.",
+    "icon": "📦"
+  },
+  {
+    "title": "Plannerfy",
+    "url": "blog/plannerfy.html",
+    "tag": "Travel",
+    "excerpt": "A lightweight travel planner built for real people, not power users.",
+    "icon": "✈️"
+  },
+  {
+    "title": "DeskMate Organizer",
+    "url": "blog/deskmate.html",
+    "tag": "macOS",
+    "excerpt": "A small macOS utility that keeps your desktop clean automatically.",
+    "icon": "🖥️"
   },
   {
     "title": "Freqly",
     "url": "blog/freqly.html",
-    "tag": "iOS",
-    "excerpt": "Educational app.",
+    "tag": "Education",
+    "excerpt": "An educational app built to make learning frequencies intuitive and fun.",
     "icon": "📚"
   }
 ]
